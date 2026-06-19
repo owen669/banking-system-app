@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Banking System</title>
+  <link rel="stylesheet" href="online-banking.css" />
+</head>
+<body>
+  <div class="bank-app">
+    <header class="app-header">
+      <h1>MyBank Online</h1>
+      <p>Secure access to your accounts, transfers, and payments.</p>
+    </header>
+
+    <main>
+      <section id="login-screen" class="panel active">
+        <h2>Login to Your Account</h2>
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="user123" autocomplete="username" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+
+          <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+        <p class="hint">Try <strong>demo</strong> / <strong>1234</strong></p>
+      </section>
+
+      <section id="dashboard-screen" class="panel">
+        <div class="dashboard-header">
+          <div>
+            <h2>Welcome, <span id="display-name"></span></h2>
+            <p>Account number: <span id="account-number"></span></p>
+          </div>
+          <button id="logout-btn" class="btn-secondary">Log Out</button>
+        </div>
+
+        <div class="account-cards">
+          <article class="card card-balance">
+            <h3>Available Balance</h3>
+            <p id="balance-amount">$0.00</p>
+          </article>
+          <article class="card card-goals">
+            <h3>Monthly Spending</h3>
+            <p id="monthly-spending">$0.00</p>
+          </article>
+          <article class="card card-savings">
+            <h3>Saved This Month</h3>
+            <p id="savings-amount">$0.00</p>
+          </article>
+        </div>
+
+        <div class="grid">
+          <article class="panel secondary-panel">
+            <h3>Transfer Funds</h3>
+            <form id="transfer-form">
+              <label for="transfer-recipient">Recipient</label>
+              <input id="transfer-recipient" type="text" placeholder="Friend or vendor" required />
+
+              <label for="transfer-amount">Amount</label>
+              <input id="transfer-amount" type="number" min="1" step="0.01" placeholder="50.00" required />
+
+              <button type="submit" class="btn-primary">Send Transfer</button>
+            </form>
+          </article>
+
+          <article class="panel secondary-panel">
+            <h3>Pay Bill</h3>
+            <form id="bill-form">
+              <label for="bill-payee">Payee</label>
+              <input id="bill-payee" type="text" placeholder="Utility, internet, rent" required />
+
+              <label for="bill-amount">Amount</label>
+              <input id="bill-amount" type="number" min="1" step="0.01" placeholder="120.00" required />
+
+              <button type="submit" class="btn-primary">Pay Bill</button>
+            </form>
+          </article>
+        </div>
+
+        <section class="transactions">
+          <h3>Recent Activity</h3>
+          <div id="transaction-list" class="transaction-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="online-banking.js"></script>
+</body>
+</html>

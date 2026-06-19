@@ -1,0 +1,186 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(180deg, #eef2ff 0%, #f3f4f6 100%);
+}
+
+.bank-app {
+  width: min(1200px, 100%);
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.app-header {
+  padding: 32px;
+  background: linear-gradient(135deg, #4338ca, #3b82f6);
+  color: white;
+}
+
+.app-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+}
+
+.app-header p {
+  margin: 0;
+  opacity: 0.88;
+}
+
+main {
+  padding: 32px;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+form {
+  display: grid;
+  gap: 18px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  font-size: 1rem;
+  background: #f8fafc;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 14px 18px;
+}
+
+.btn-primary {
+  background: #4338ca;
+  color: white;
+}
+
+.btn-secondary {
+  background: #eef2ff;
+  color: #1f2937;
+}
+
+.hint {
+  margin-top: 18px;
+  color: #6b7280;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.account-cards {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 28px;
+}
+
+.card {
+  padding: 24px;
+  border-radius: 24px;
+  background: #f8fafc;
+  min-height: 140px;
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.35fr 0.9fr;
+  margin-bottom: 28px;
+}
+
+.secondary-panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.transactions {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.transaction-item span {
+  color: #374151;
+}
+
+@media (max-width: 900px) {
+  .account-cards,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px;
+  }
+
+  .bank-app {
+    border-radius: 20px;
+  }
+}
